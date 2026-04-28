@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌸 ¡Cumple de Sofía! 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --r:#FF6BB5;   /* rosa */
+  --r2:#FF3D9A;  /* rosa fuerte */
+  --v:#C084FC;   /* violeta */
+  --v2:#9333EA;  /* violeta fuerte */
+  --g:#FCD34D;   /* dorado */
+  --m:#F9A8D4;   /* rosa claro */
+  --t:#67E8F9;   /* celeste */
+  --dark:#1a0828;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Baloo 2',cursive;background:var(--dark);overflow-x:hidden;}
+
+/* ─ CUSTOM CURSOR — solo desktop ─ */
+#cur{position:fixed;pointer-events:none;z-index:9999;font-size:26px;
+transform:translate(-50%,-50%);line-height:1;opacity:0;}
+@media (hover:hover) and (pointer:fine){
+#cur{opacity:1;}
+body{cursor:none;}
+}
+
+/* ─ BG ─ */
+#cv-stars,#cv-confetti{position:fixed;inset:0;pointer-events:none;}
+#cv-stars{z-index:0;}
+#cv-confetti{z-index:1;}
+.floaters{position:fixed;inset:0;pointer-events:none;z-index:2;overflow:hidden;}
+.floater{position:absolute;animation:floatUp linear infinite;opacity:.4;}
+@keyframes floatUp{
+0%  {transform:translateY(108vh) rotate(0deg);   opacity:0;}
+8%  {opacity:.4;}92%{opacity:.4;}
+100%{transform:translateY(-8vh)  rotate(720deg); opacity:0;}
+}
+
+/* ─ WRAP ─ */
+.wrap{position:relative;z-index:3;min-height:100vh;
+display:flex;flex-direction:column;align-items:center;
+padding:1.4rem 1rem 5rem;gap:1.6rem;}
+
+/* ══════════ HERO ══════════ */
+.hero{
+max-width:520px;width:100%;
+background:linear-gradient(140deg,#2d0a4e 0%,#4a0e6e 45%,#1f0a38 100%);
+border-radius:2.4rem;padding:2rem 1.6rem 1.8rem;text-align:center;
+border:3px solid rgba(192,132,252,.55);
+box-shadow:0 0 0 6px rgba(192,132,252,.12),0 0 70px rgba(255,107,181,.25),
+inset 0 0 60px rgba(0,0,0,.35);
+animation:heroIn .85s cubic-bezier(.36,1.7,.3,1) both;
+position:relative;overflow:hidden;
+}
+.hero::before{content:’’;position:absolute;inset:0;pointer-events:none;
+background:radial-gradient(ellipse at 25% 20%,rgba(255,107,181,.2) 0%,transparent 55%),
+radial-gradient(ellipse at 78% 78%,rgba(192,132,252,.18) 0%,transparent 55%);}
+@keyframes heroIn{
+0%{opacity:0;transform:scale(.3) rotate(-12deg);}
+100%{opacity:1;transform:scale(1) rotate(0deg);}
+}
+
+/* ── SVG fairy character ── */
+.char-wrap{margin:0 auto .5rem;width:200px;height:220px;position:relative;}
+
+/* hada flota suavemente */
+.fairy-g{transform-origin:100px 100px;animation:fairyFloat 2.2s ease-in-out infinite;}
+@keyframes fairyFloat{
+0%,100%{transform:translateY(0)     rotate(-2deg);}
+50%    {transform:translateY(-18px) rotate(2deg);}
+}
+/* alas laten */
+.wing-l{animation:wingBeat .6s ease-in-out infinite alternate;transform-origin:100px 90px;}
+.wing-r{animation:wingBeat .6s ease-in-out infinite alternate-reverse;transform-origin:100px 90px;}
+@keyframes wingBeat{
+from{transform:scaleX(1)   skewY(0deg);  opacity:.75;}
+to  {transform:scaleX(.55) skewY(-8deg); opacity:.45;}
+}
+/* ojos parpadean */
+.ey-l,.ey-r{animation:blink 3.5s ease-in-out infinite;}
+@keyframes blink{0%,44%,56%,100%{transform:scaleY(1);}49%,51%{transform:scaleY(.06);}}
+/* varita pulsa */
+.wand-star{animation:wandGlow .8s ease-in-out infinite alternate;}
+@keyframes wandGlow{
+from{fill:#FCD34D;filter:drop-shadow(0 0 4px #FCD34D) drop-shadow(0 0 10px #fff);}
+to  {fill:#fff;   filter:drop-shadow(0 0 10px #FCD34D) drop-shadow(0 0 20px #FF6BB5);}
+}
+/* chispas de varita */
+.sp1{animation:spark 1.4s ease-out infinite;transform-origin:152px 55px;}
+.sp2{animation:spark 1.8s ease-out infinite .4s;transform-origin:158px 48px;}
+.sp3{animation:spark 1.2s ease-out infinite .9s;transform-origin:146px 50px;}
+@keyframes spark{
+0%  {opacity:0;transform:scale(0);}
+30% {opacity:1;transform:scale(1);}
+100%{opacity:0;transform:scale(0) translate(10px,-14px);}
+}
+/* corona brilla */
+.crown{animation:crownShine 2s ease-in-out infinite alternate;}
+@keyframes crownShine{
+from{filter:drop-shadow(0 0 4px #FCD34D);}
+to  {filter:drop-shadow(0 0 14px #FCD34D) drop-shadow(0 0 6px #fff);}
+}
+/* notas musicales */
+.note-l,.note-r{animation:notePop 1.3s ease-in-out infinite;opacity:0;}
+.note-r{animation-delay:.65s;}
+@keyframes notePop{
+0%,100%{opacity:0;transform:translateY(0) scale(.5);}
+40%    {opacity:1;transform:translateY(-16px) scale(1.1);}
+70%    {opacity:.5;transform:translateY(-26px) scale(.85);}
+}
+body.music-off .note-l,body.music-off .note-r{animation-play-state:paused;opacity:0;}
+
+/* ── TITLE ── */
+.hero-title{
+font-family:‘Fredoka One’,cursive;
+font-size:clamp(2.5rem,9vw,4rem);line-height:1;margin-bottom:.3rem;
+background:linear-gradient(90deg,var(–g),var(–r),var(–v),var(–m),var(–g));
+background-size:300% 100%;
+-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+animation:gShift 3s linear infinite,tWobble 2.2s ease-in-out infinite;
+filter:drop-shadow(0 4px 14px rgba(255,107,181,.5));
+}
+@keyframes gShift{0%{background-position:0%}100%{background-position:300%}}
+@keyframes tWobble{0%,100%{transform:rotate(-1.5deg) scale(1);}50%{transform:rotate(1.5deg) scale(1.03);}}
+
+.hero-sub{font-size:1.05rem;font-weight:800;color:rgba(255,255,255,.85);
+letter-spacing:.04em;text-shadow:0 0 22px rgba(255,107,181,.7);margin-bottom:.8rem;}
+
+/* barras de sonido en hero */
+.hero-bars{display:flex;align-items:flex-end;justify-content:center;gap:3px;
+height:32px;margin:.4rem auto 0;width:80px;}
+.hbar{flex:1;border-radius:3px;
+background:linear-gradient(to top,var(–r2),var(–v));
+animation:hbDance var(–s,.4s) ease-in-out infinite alternate;}
+.hbar:nth-child(1){–s:.38s;–h:10px;}
+.hbar:nth-child(2){–s:.28s;–h:22px;}
+.hbar:nth-child(3){–s:.44s;–h:16px;}
+.hbar:nth-child(4){–s:.32s;–h:28px;}
+.hbar:nth-child(5){–s:.24s;–h:12px;}
+@keyframes hbDance{from{height:3px;}to{height:var(–h);}}
+.hbar.off{animation-play-state:paused;height:3px!important;}
+
+/* badge edad */
+.age-badge{display:inline-block;font-family:‘Fredoka One’,cursive;font-size:2.8rem;
+width:80px;height:80px;line-height:76px;border-radius:50%;
+background:conic-gradient(var(–g),var(–r),var(–v),var(–m),var(–t),var(–g));
+border:4px solid #fff;box-shadow:0 0 0 4px var(–dark),0 0 30px var(–g);
+animation:bSpin 4s linear infinite;color:var(–dark);margin:.25rem;}
+@keyframes bSpin{
+0%{transform:rotate(0) scale(1);}45%{transform:rotate(340deg) scale(1.08);}
+55%{transform:rotate(380deg) scale(1.08);}100%{transform:rotate(360deg) scale(1);}
+}
+
+/* FAB música */
+#fab{position:fixed;bottom:1.4rem;right:1.4rem;z-index:9000;
+width:58px;height:58px;border-radius:50%;border:none;cursor:pointer;
+font-size:1.5rem;
+background:linear-gradient(135deg,var(–r2),var(–v2));
+box-shadow:0 0 0 4px rgba(255,61,154,.3),0 6px 20px rgba(0,0,0,.4);
+animation:fabPulse 2.5s ease-in-out infinite;transition:transform .2s;}
+#fab:hover{transform:scale(1.15) rotate(10deg);}
+#fab:active{transform:scale(.9);}
+@keyframes fabPulse{
+0%,100%{box-shadow:0 0 0 4px rgba(255,61,154,.3),0 6px 20px rgba(0,0,0,.4),0 0 0 0 rgba(255,61,154,.4);}
+50%    {box-shadow:0 0 0 4px rgba(255,61,154,.3),0 6px 20px rgba(0,0,0,.4),0 0 0 16px rgba(255,61,154,0);}
+}
+
+/* ══════════ COUNTDOWN ══════════ */
+.cd-card{
+max-width:520px;width:100%;
+background:linear-gradient(140deg,#2d0a4e,#1a0520);
+border-radius:2rem;padding:1.7rem;
+border:3px solid rgba(255,107,181,.45);
+box-shadow:0 0 50px rgba(255,107,181,.18),0 0 0 6px rgba(255,107,181,.06);
+animation:sUp .7s .1s cubic-bezier(.36,1.6,.3,1) both;text-align:center;
+}
+@keyframes sUp{from{opacity:0;transform:translateY(55px) scale(.87);}to{opacity:1;transform:none;}}
+.cd-card h2{font-family:‘Fredoka One’,cursive;color:#fff;font-size:1.45rem;
+text-shadow:0 0 22px var(–r);margin-bottom:1.1rem;}
+.cd-grid{display:flex;justify-content:center;gap:.7rem;flex-wrap:wrap;}
+.cdu{background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.2);
+border-radius:1.2rem;padding:.85rem .65rem;min-width:70px;
+backdrop-filter:blur(8px);transition:transform .2s;position:relative;overflow:hidden;}
+.cdu::before{content:’’;position:absolute;inset:0;
+background:linear-gradient(180deg,rgba(255,255,255,.08),transparent);border-radius:inherit;}
+.cdu:hover{transform:scale(1.1) rotate(-4deg);}
+.cdu .num{font-family:‘Fredoka One’,cursive;font-size:2.5rem;color:var(–g);
+display:block;line-height:1;text-shadow:0 0 20px var(–g);}
+.cdu .lbl{font-size:.68rem;font-weight:800;color:rgba(255,255,255,.65);
+text-transform:uppercase;letter-spacing:.12em;}
+.num.flip{animation:nFlip .35s ease;}
+@keyframes nFlip{
+0%{opacity:1;transform:none;}
+45%{opacity:0;transform:translateY(-8px);}
+46%{transform:translateY(8px);}
+100%{opacity:1;transform:none;}
+}
+
+/* ══════════ INFO ══════════ */
+.info-card{
+max-width:520px;width:100%;
+background:linear-gradient(140deg,#1f0838,#12052a);
+border-radius:2rem;padding:1.7rem 1.5rem;
+border:3px solid rgba(192,132,252,.38);
+box-shadow:0 0 50px rgba(192,132,252,.14),0 0 0 6px rgba(192,132,252,.05);
+animation:sUp .7s .2s cubic-bezier(.36,1.6,.3,1) both;
+}
+.info-card h2{font-family:‘Fredoka One’,cursive;color:#fff;font-size:1.45rem;
+text-align:center;margin-bottom:1.1rem;text-shadow:0 0 22px var(–v);}
+.irow{display:flex;align-items:center;gap:.85rem;
+background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.1);
+border-radius:1rem;padding:.8rem 1rem;margin-bottom:.65rem;
+transition:transform .25s,border-color .25s,box-shadow .25s;cursor:default;}
+.irow:hover{transform:translateX(9px) scale(1.01);border-color:var(–r);
+box-shadow:-6px 0 0 var(–r),0 0 18px rgba(255,107,181,.2);}
+.irow.irow-tap{cursor:pointer;}
+.irow.irow-tap:hover{border-color:var(–g);
+box-shadow:-6px 0 0 var(–g),0 0 18px rgba(252,211,77,.2);}
+.irow .ic{font-size:1.8rem;flex-shrink:0;}
+.irow .tx{font-weight:700;color:#fff;font-size:.97rem;line-height:1.3;}
+.irow .tx span{display:block;font-weight:500;font-size:.82rem;color:rgba(255,255,255,.55);margin-top:.1rem;}
+.irow-arr{font-size:1.5rem;color:rgba(255,255,255,.4);margin-left:auto;flex-shrink:0;
+font-family:‘Fredoka One’,cursive;line-height:1;}
+
+/* ══════════ GAME ══════════ */
+.game-card{
+max-width:520px;width:100%;
+background:linear-gradient(140deg,#1f0530,#0e0220);
+border-radius:2rem;padding:1.5rem 1.5rem 1.2rem;
+border:3px solid rgba(255,107,181,.38);
+box-shadow:0 0 50px rgba(255,107,181,.14),0 0 0 6px rgba(255,107,181,.05);
+animation:sUp .7s .3s cubic-bezier(.36,1.6,.3,1) both;
+}
+.game-card h2{font-family:‘Fredoka One’,cursive;color:#fff;font-size:1.45rem;
+text-align:center;margin-bottom:.3rem;text-shadow:0 0 22px var(–r);}
+.game-meta{display:flex;justify-content:space-between;align-items:center;
+margin-bottom:.7rem;padding:0 .2rem;}
+.score-lbl{font-family:‘Fredoka One’,cursive;color:var(–r);font-size:1.1rem;
+text-shadow:0 0 12px var(–r);}
+.lives-lbl{font-size:1rem;font-weight:800;color:rgba(255,255,255,.7);}
+#game-canvas{display:block;margin:0 auto;border-radius:1.2rem;
+border:2px solid rgba(255,255,255,.12);
+background:linear-gradient(160deg,#0d0020,#1a0535);
+cursor:crosshair;touch-action:none;}
+@keyframes rippleOut{
+0%  {transform:scale(0);opacity:1;}
+100%{transform:scale(2.2);opacity:0;}
+}
+.game-over-msg{display:none;text-align:center;padding:.8rem;
+font-family:‘Fredoka One’,cursive;font-size:1.3rem;color:var(–g);
+text-shadow:0 0 14px var(–g);}
+.restart-btn{display:none;margin:.5rem auto 0;font-family:‘Fredoka One’,cursive;
+font-size:1.1rem;padding:.7rem 2rem;border:none;border-radius:2rem;cursor:pointer;
+background:linear-gradient(135deg,var(–r),var(–v2));color:#fff;
+box-shadow:0 5px 0 rgba(0,0,0,.3);transition:transform .2s;}
+.restart-btn:hover{transform:translateY(-3px);}
+
+/* ══════════ RSVP ══════════ */
+.rsvp-card{
+max-width:520px;width:100%;
+background:linear-gradient(140deg,#2a0540,#180328);
+border-radius:2rem;padding:1.8rem;
+border:3px solid rgba(255,107,181,.4);
+box-shadow:0 0 50px rgba(255,107,181,.14),0 0 0 6px rgba(255,107,181,.05);
+animation:sUp .7s .4s cubic-bezier(.36,1.6,.3,1) both;text-align:center;
+}
+.rsvp-card h2{font-family:‘Fredoka One’,cursive;color:#fff;font-size:1.45rem;
+margin-bottom:1.1rem;text-shadow:0 0 22px var(–r);}
+.rsvp-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+.rbtn{font-family:‘Fredoka One’,cursive;font-size:1.1rem;padding:.8rem 2rem;
+border:none;border-radius:2rem;cursor:pointer;
+transition:transform .2s,box-shadow .2s;box-shadow:0 5px 0 rgba(0,0,0,.3);}
+.rbtn:hover{transform:translateY(-4px);box-shadow:0 9px 0 rgba(0,0,0,.25);}
+.rbtn:active{transform:translateY(1px);box-shadow:0 2px 0 rgba(0,0,0,.3);}
+.rbtn.yes{background:linear-gradient(135deg,var(–r),var(–v2));color:#fff;}
+.rbtn.no{background:rgba(255,255,255,.1);color:#fff;border:2.5px solid rgba(255,255,255,.28);}
+.rsvp-msg{margin-top:1rem;font-size:1.25rem;font-weight:800;color:#fff;display:none;
+animation:popIn .45s cubic-bezier(.36,1.7,.3,1);}
+@keyframes popIn{from{transform:scale(0) rotate(-8deg);opacity:0;}to{transform:none;opacity:1;}}
+
+/* burst fx */
+.burst{position:fixed;width:10px;height:10px;border-radius:50%;
+pointer-events:none;z-index:9000;animation:bAnim .65s ease-out forwards;}
+@keyframes bAnim{0%{transform:scale(0);opacity:1;}100%{transform:scale(20);opacity:0;}}
+
+.footer{font-family:‘Fredoka One’,cursive;color:rgba(255,255,255,.3);
+font-size:.82rem;text-align:center;animation:sUp .7s .5s both;}
+.footer a{color:var(–g);text-decoration:none;}
+</style>
+
+</head>
+<body>
+
+<div id="cur">🌸</div>
+<canvas id="cv-stars"></canvas>
+<canvas id="cv-confetti"></canvas>
+<div class="floaters" id="floaters"></div>
+<button id="fab" onclick="toggleMusic()" title="Música">⏸️</button>
+
+<div class="wrap">
+
+<!-- ══ HERO ══ -->
+
+<div class="hero">
+  <div class="char-wrap">
+    <svg viewBox="0 0 200 220" width="200" height="220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="skinG" cx="50%" cy="35%">
+          <stop offset="0%"  stop-color="#FFE0C8"/>
+          <stop offset="100%" stop-color="#F9B98A"/>
+        </radialGradient>
+        <radialGradient id="dressG" cx="40%" cy="30%">
+          <stop offset="0%"  stop-color="#F9A8D4"/>
+          <stop offset="55%" stop-color="#EC4899"/>
+          <stop offset="100%" stop-color="#9D174D"/>
+        </radialGradient>
+        <radialGradient id="wingG" cx="50%" cy="50%">
+          <stop offset="0%"  stop-color="rgba(255,255,255,.9)"/>
+          <stop offset="60%" stop-color="rgba(192,132,252,.6)"/>
+          <stop offset="100%" stop-color="rgba(236,72,153,.2)"/>
+        </radialGradient>
+        <linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%"  stop-color="#FCD34D"/>
+          <stop offset="100%" stop-color="#F59E0B"/>
+        </linearGradient>
+      </defs>
+
+```
+  <!-- Notas musicales -->
+  <text class="note-l" x="22" y="75"  font-size="17" fill="#FCD34D">♪</text>
+  <text class="note-r" x="162" y="65" font-size="19" fill="#F9A8D4">♫</text>
+
+  <g class="fairy-g">
+
+    <!-- ALAS -->
+    <g class="wing-l">
+      <!-- ala izq superior -->
+      <path d="M100 92 Q60 55 42 78 Q55 100 100 95 Z"
+            fill="url(#wingG)" stroke="rgba(192,132,252,.5)" stroke-width="1.2"/>
+      <!-- ala izq inferior -->
+      <path d="M100 96 Q58 108 48 128 Q68 128 100 110 Z"
+            fill="url(#wingG)" stroke="rgba(192,132,252,.4)" stroke-width="1"/>
+    </g>
+    <g class="wing-r">
+      <!-- ala der superior -->
+      <path d="M100 92 Q140 55 158 78 Q145 100 100 95 Z"
+            fill="url(#wingG)" stroke="rgba(192,132,252,.5)" stroke-width="1.2"/>
+      <!-- ala der inferior -->
+      <path d="M100 96 Q142 108 152 128 Q132 128 100 110 Z"
+            fill="url(#wingG)" stroke="rgba(192,132,252,.4)" stroke-width="1"/>
+    </g>
+
+    <!-- CABELLO (detrás) -->
+    <path d="M72 75 Q65 120 68 155 Q80 162 100 165 Q120 162 132 155 Q135 120 128 75"
+          fill="url(#hairG)" opacity=".9"/>
+    <!-- colita derecha -->
+    <path d="M128 80 Q148 75 152 100 Q142 112 128 105 Z" fill="#FCD34D"/>
+    <!-- colita izquierda -->
+    <path d="M72 80 Q52 75 48 100 Q58 112 72 105 Z" fill="#FCD34D"/>
+
+    <!-- CABEZA -->
+    <circle cx="100" cy="78" r="28" fill="url(#skinG)"/>
+
+    <!-- CORONA -->
+    <g class="crown">
+      <path d="M76 56 L80 46 L88 54 L100 42 L112 54 L120 46 L124 56 Z"
+            fill="#FCD34D" stroke="#F59E0B" stroke-width="1.2"
+            stroke-linejoin="round"/>
+      <circle cx="100" cy="43" r="3.5" fill="#FF3D9A"/>
+      <circle cx="80"  cy="47" r="2.5" fill="#C084FC"/>
+      <circle cx="120" cy="47" r="2.5" fill="#C084FC"/>
+    </g>
+
+    <!-- CABELLO FRONTAL -->
+    <path d="M73 70 Q78 55 100 52 Q122 55 127 70"
+          fill="#FCD34D"/>
+    <!-- flequillo -->
+    <path d="M75 72 Q82 62 100 60 Q118 62 125 72"
+          fill="#F59E0B" opacity=".6"/>
+
+    <!-- OJOS -->
+    <g class="ey-l" style="transform-origin:88px 78px">
+      <ellipse cx="88" cy="78" rx="5" ry="6" fill="#1a0828"/>
+      <circle  cx="90" cy="76" r="2" fill="white"/>
+      <ellipse cx="88" cy="74" rx="5.5" ry="2" fill="#F9A8D4" opacity=".5"/><!-- sombra -->
+    </g>
+    <g class="ey-r" style="transform-origin:112px 78px">
+      <ellipse cx="112" cy="78" rx="5" ry="6" fill="#1a0828"/>
+      <circle  cx="114" cy="76" r="2" fill="white"/>
+      <ellipse cx="112" cy="74" rx="5.5" ry="2" fill="#F9A8D4" opacity=".5"/>
+    </g>
+    <!-- pestañas -->
+    <line x1="83" y1="72" x2="81" y2="69" stroke="#1a0828" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="88" y1="71" x2="87" y2="68" stroke="#1a0828" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="93" y1="72" x2="93" y2="69" stroke="#1a0828" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="107" y1="72" x2="107" y2="69" stroke="#1a0828" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="112" y1="71" x2="113" y2="68" stroke="#1a0828" stroke-width="1.2" stroke-linecap="round"/>
+    <line x1="117" y1="72" x2="119" y2="69" stroke="#1a0828" stroke-width="1.2" stroke-linecap="round"/>
+    <!-- mejillas -->
+    <circle cx="82"  cy="84" r="6" fill="rgba(255,100,150,.28)"/>
+    <circle cx="118" cy="84" r="6" fill="rgba(255,100,150,.28)"/>
+    <!-- boca -->
+    <path d="M93 89 Q100 96 107 89" stroke="#E8547A" stroke-width="2.2"
+          fill="none" stroke-linecap="round"/>
+    <circle cx="100" cy="89.5" r="1.5" fill="#E8547A" opacity=".5"/>
+
+    <!-- CUERPO / VESTIDO -->
+    <!-- torso -->
+    <path d="M82 104 Q82 98 100 96 Q118 98 118 104 L122 135 Q110 145 100 146 Q90 145 78 135 Z"
+          fill="url(#dressG)"/>
+    <!-- falda -->
+    <path d="M76 132 Q68 165 72 192 Q86 200 100 200 Q114 200 128 192 Q132 165 124 132 Q112 142 100 143 Q88 142 76 132 Z"
+          fill="#EC4899"/>
+    <!-- capa falda clara -->
+    <path d="M80 138 Q72 168 76 190 Q88 196 100 196 Q112 196 124 190 Q128 168 120 138 Q110 148 100 149 Q90 148 80 138 Z"
+          fill="#F472B6" opacity=".55"/>
+    <!-- detalles vestido -->
+    <path d="M88 110 Q100 115 112 110" stroke="rgba(255,255,255,.4)" stroke-width="1.5" fill="none"/>
+    <circle cx="100" cy="116" r="3" fill="rgba(255,255,255,.35)"/>
+    <circle cx="93"  cy="124" r="2" fill="rgba(255,255,255,.25)"/>
+    <circle cx="107" cy="124" r="2" fill="rgba(255,255,255,.25)"/>
+    <!-- lazo -->
+    <path d="M94 107 Q100 112 106 107 Q100 103 94 107 Z" fill="#FCD34D"/>
+
+    <!-- BRAZOS -->
+    <!-- brazo izq (sin varita) -->
+    <path d="M82 104 Q68 118 66 130 Q70 134 74 130 Q76 120 84 112 Z"
+          fill="url(#skinG)"/>
+    <!-- brazo der (con varita) -->
+    <path d="M118 104 Q132 112 140 120 Q143 116 141 112 Q132 104 120 100 Z"
+          fill="url(#skinG)"/>
+    <!-- mano der -->
+    <circle cx="141" cy="118" r="6" fill="url(#skinG)"/>
+
+    <!-- VARITA -->
+    <line x1="143" y1="114" x2="158" y2="52"
+          stroke="#C084FC" stroke-width="2.8" stroke-linecap="round"/>
+    <!-- estrella varita -->
+    <g class="wand-star">
+      <polygon points="158,40 161,50 171,50 163,56 166,66 158,60 150,66 153,56 145,50 155,50"
+               fill="#FCD34D" transform="scale(.75) translate(53,14)"/>
+    </g>
+    <!-- chispas -->
+    <circle class="sp1" cx="152" cy="55" r="3" fill="#FCD34D"/>
+    <circle class="sp2" cx="160" cy="47" r="2.5" fill="#fff"/>
+    <circle class="sp3" cx="146" cy="50" r="2" fill="#F9A8D4"/>
+
+    <!-- ZAPATOS -->
+    <ellipse cx="88"  cy="196" rx="10" ry="6" fill="#9D174D"/>
+    <ellipse cx="112" cy="196" rx="10" ry="6" fill="#9D174D"/>
+    <circle  cx="88"  cy="193" r="3" fill="#FCD34D"/>
+    <circle  cx="112" cy="193" r="3" fill="#FCD34D"/>
+
+  </g><!-- /fairy-g -->
+</svg>
+```
+
+  </div>
+
+  <h1 class="hero-title">¡SOFÍA<br>CUMPLE 7!</h1>
+  <div class="age-badge">🎀</div>
+  <p class="hero-sub">🌸 ¡Una fiesta mágica te espera! ✨👑💜</p>
+  <div class="hero-bars">
+    <div class="hbar"></div><div class="hbar"></div><div class="hbar"></div>
+    <div class="hbar"></div><div class="hbar"></div>
+  </div>
+</div>
+
+<!-- ══ COUNTDOWN ══ -->
+
+<div class="cd-card">
+  <h2 id="cd-title">✨ ¡Faltan para la magia!</h2>
+  <div class="cd-grid">
+    <div class="cdu"><span class="num" id="cd-d">00</span><span class="lbl">Días</span></div>
+    <div class="cdu"><span class="num" id="cd-h">00</span><span class="lbl">Horas</span></div>
+    <div class="cdu"><span class="num" id="cd-m">00</span><span class="lbl">Min</span></div>
+    <div class="cdu"><span class="num" id="cd-s">00</span><span class="lbl">Seg</span></div>
+  </div>
+</div>
+
+<!-- ══ INFO ══ -->
+
+<div class="info-card">
+  <h2>🗒️ ¡Anotá todo, hada!</h2>
+
+  <div class="irow irow-tap" onclick="openCalendar()">
+    <span class="ic">📅</span>
+    <div class="tx">Sábado 20 de Junio, 2026
+      <span>¡Tocá para agregar al calendario! 🗓️</span></div>
+    <span class="irow-arr">›</span>
+  </div>
+
+  <div class="irow"><span class="ic">🕓</span>
+    <div class="tx">16:00 hs<span>¡Las hadas no llegan tarde! 🧚</span></div></div>
+
+  <div class="irow irow-tap" onclick="openMapPicker()">
+    <span class="ic">📍</span>
+    <div class="tx">Salón "El Castillo Encantado"
+      <span>Av. Los Rosales 567, Buenos Aires · Tocá para el mapa 🗺️</span></div>
+    <span class="irow-arr">›</span>
+  </div>
+
+  <div class="irow"><span class="ic">👗</span>
+    <div class="tx">¡Dress code de Princesa!
+      <span>Rosa, violeta, dorado… ¡como quieras! 👑🌸</span></div></div>
+  <div class="irow"><span class="ic">📞</span>
+    <div class="tx">Mamá de Sofía
+      <span>WhatsApp +54 9 11 6666-0000</span></div></div>
+</div>
+
+<!-- ══ MAP MODAL ══ -->
+
+<div id="map-modal" style="display:none;position:fixed;inset:0;z-index:8000;
+  background:rgba(0,0,0,.78);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;padding:1rem;">
+  <div style="background:linear-gradient(140deg,#2d0a4e,#1a0838);border-radius:2rem;
+    padding:2rem 1.5rem;max-width:340px;width:100%;text-align:center;
+    border:3px solid rgba(255,107,181,.5);box-shadow:0 0 60px rgba(255,107,181,.3);
+    animation:popIn .35s cubic-bezier(.36,1.7,.3,1);">
+    <p style="font-family:'Fredoka One',cursive;font-size:1.5rem;color:#fff;margin-bottom:.4rem;">🗺️ ¿Cómo llegás?</p>
+    <p style="color:rgba(255,255,255,.65);font-size:.9rem;margin-bottom:1.4rem;">
+      Av. Los Rosales 567, Buenos Aires</p>
+    <div style="display:flex;flex-direction:column;gap:.8rem;">
+      <button onclick="openMaps()" style="font-family:'Fredoka One',cursive;font-size:1.1rem;
+        padding:.85rem;border:none;border-radius:1.4rem;cursor:pointer;
+        background:linear-gradient(135deg,#67E8F9,#0ea5e9);color:#fff;
+        box-shadow:0 5px 0 rgba(0,0,0,.3);transition:transform .2s;"
+        onmouseover="this.style.transform='translateY(-3px)'"onmouseout="this.style.transform=''">
+        🍎 Apple Maps
+      </button>
+      <button onclick="openGoogle()" style="font-family:'Fredoka One',cursive;font-size:1.1rem;
+        padding:.85rem;border:none;border-radius:1.4rem;cursor:pointer;
+        background:linear-gradient(135deg,#86EFAC,#16a34a);color:#fff;
+        box-shadow:0 5px 0 rgba(0,0,0,.3);transition:transform .2s;"
+        onmouseover="this.style.transform='translateY(-3px)'"onmouseout="this.style.transform=''">
+        🗺️ Google Maps
+      </button>
+      <button onclick="openWaze()" style="font-family:'Fredoka One',cursive;font-size:1.1rem;
+        padding:.85rem;border:none;border-radius:1.4rem;cursor:pointer;
+        background:linear-gradient(135deg,#C084FC,#7c3aed);color:#fff;
+        box-shadow:0 5px 0 rgba(0,0,0,.3);transition:transform .2s;"
+        onmouseover="this.style.transform='translateY(-3px)'"onmouseout="this.style.transform=''">
+        🚗 Waze
+      </button>
+      <button onclick="closeMapModal()" style="font-family:'Fredoka One',cursive;font-size:1rem;
+        padding:.7rem;border:none;border-radius:1.4rem;cursor:pointer;
+        background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);border:1.5px solid rgba(255,255,255,.2);">
+        Cancelar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ GAME ══ -->
+
+<div class="game-card">
+  <h2>⭐ ¡Agarrá las estrellas!</h2>
+  <div class="game-meta">
+    <span class="score-lbl" id="scoreLbl">✨ Puntos: 0</span>
+    <span class="lives-lbl" id="livesLbl">💖💖💖</span>
+  </div>
+  <canvas id="game-canvas" width="490" height="280"></canvas>
+  <p class="game-over-msg" id="gameOverMsg"></p>
+  <button class="restart-btn" id="restartBtn" onclick="initGame()">🔄 ¡Jugar de nuevo!</button>
+</div>
+
+<!-- ══ RSVP ══ -->
+
+<div class="rsvp-card">
+  <h2>🎟️ ¿Venís a la fiesta?</h2>
+  <div class="rsvp-btns">
+    <button class="rbtn yes" onclick="rsvp(true)">👑 ¡Voy, soy una princesa!</button>
+    <button class="rbtn no"  onclick="rsvp(false)">😢 No puedo ir</button>
+  </div>
+  <p class="rsvp-msg" id="rsvpMsg"></p>
+</div>
+
+<div class="footer">
+  Invitación hecha con 💜 para el cumple de Sofía &nbsp;|&nbsp;
+  <a href="#">¡Compartí con tus amigas! 🌸</a>
+</div>
+</div><!-- /wrap -->
+
+<script>
+/* ═══ CURSOR desktop only ═══ */
+if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  const cur=document.getElementById('cur');
+  const curEmojis=['🌸','✨','⭐','💜','🌟','💫','👑'];
+  let ci=0;
+  document.addEventListener('mousemove',e=>{
+    cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';
+  });
+  document.addEventListener('mouseleave',()=>cur.style.opacity='0');
+  document.addEventListener('mouseenter',()=>cur.style.opacity='1');
+  setInterval(()=>{ci=(ci+1)%curEmojis.length;cur.textContent=curEmojis[ci];},700);
+}
+
+/* ═══ STARFIELD — partículas brillantes rosas y violetas ═══ */
+const sc=document.getElementById('cv-stars'),sx=sc.getContext('2d');
+function rzS(){sc.width=innerWidth;sc.height=innerHeight;}rzS();addEventListener('resize',rzS);
+const starColors=['rgba(255,107,181,','rgba(192,132,252,','rgba(255,255,255,','rgba(252,211,77,'];
+const STARS=Array.from({length:220},()=>({
+  x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+  r:.3+Math.random()*2,a:Math.random(),da:.003+Math.random()*.012,
+  spd:.06+Math.random()*.3,
+  col:starColors[Math.floor(Math.random()*starColors.length)]
+}));
+(function loopS(){
+  sx.clearRect(0,0,sc.width,sc.height);
+  STARS.forEach(s=>{
+    s.a+=s.da;if(s.a>1||s.a<0)s.da=-s.da;
+    s.y+=s.spd;if(s.y>sc.height){s.y=0;s.x=Math.random()*sc.width;}
+    sx.beginPath();sx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    sx.fillStyle=s.col+s.a.toFixed(2)+')';sx.fill();
+  });
+  requestAnimationFrame(loopS);
+})();
+
+/* ═══ CONFETTI rosa y lila ═══ */
+const cc=document.getElementById('cv-confetti'),cx=cc.getContext('2d');
+function rzC(){cc.width=innerWidth;cc.height=innerHeight;}rzC();addEventListener('resize',rzC);
+const PC=['#FF6BB5','#C084FC','#FCD34D','#F9A8D4','#67E8F9','#fff','#FF3D9A'];
+const pcs=Array.from({length:90},()=>({
+  x:Math.random()*innerWidth,y:Math.random()*innerHeight-innerHeight,
+  r:4+Math.random()*7,d:1+Math.random()*2.4,
+  c:PC[Math.floor(Math.random()*PC.length)],
+  ta:0,tai:.04+Math.random()*.05,sh:Math.random()>.4?'r':'c'
+}));
+(function loopC(){
+  cx.clearRect(0,0,cc.width,cc.height);
+  pcs.forEach(p=>{
+    p.ta+=p.tai;p.y+=p.d;
+    if(p.y>cc.height+20){p.y=-10;p.x=Math.random()*cc.width;}
+    const tilt=Math.sin(p.ta)*12;
+    cx.beginPath();cx.fillStyle=p.c;
+    if(p.sh==='r'){
+      cx.save();cx.translate(p.x,p.y);cx.rotate(tilt*Math.PI/180);
+      cx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);cx.restore();
+    } else {cx.arc(p.x+tilt,p.y,p.r/2,0,Math.PI*2);cx.fill();}
+  });
+  requestAnimationFrame(loopC);
+})();
+
+/* ═══ FLOATERS ═══ */
+const FE=['🌸','✨','⭐','👑','🦄','🌈','🍭','🎀','💜','🌟','💫','🎊','🌺','🧚','💎','🌙','🍦','🎈'];
+const fc=document.getElementById('floaters');
+for(let i=0;i<32;i++){
+  const e=document.createElement('div');e.className='floater';
+  e.textContent=FE[Math.floor(Math.random()*FE.length)];
+  e.style.cssText=`left:${Math.random()*100}vw;font-size:${.9+Math.random()*1.8}rem;`+
+    `animation-duration:${9+Math.random()*15}s;animation-delay:${-(Math.random()*20)}s;`;
+  fc.appendChild(e);
+}
+
+/* ═══ COUNTDOWN ═══ */
+const TARGET=new Date('2026-06-20T16:00:00');
+const PREV={};const pad=n=>String(n).padStart(2,'0');
+function tick(){
+  const diff=TARGET-new Date();
+  if(diff<=0){document.getElementById('cd-title').textContent='🎉 ¡HOY ES EL GRAN DÍA!! 🎉';mega();return;}
+  const v={d:Math.floor(diff/864e5),h:Math.floor(diff%864e5/36e5),m:Math.floor(diff%36e5/6e4),s:Math.floor(diff%6e4/1e3)};
+  Object.entries(v).forEach(([k,val])=>{
+    const el=document.getElementById('cd-'+k),s=pad(val);
+    if(s!==PREV[k]){el.textContent=s;el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip');PREV[k]=s;}
+  });
+}
+setInterval(tick,1000);tick();
+
+/* ═══════════════════════════════════════════════════════════
+   MÚSICA — "Feliz Cumpleaños" versión mágica
+   Melodía dulce en D mayor + arpegio + bajo suave + caja ligera
+═══════════════════════════════════════════════════════════ */
+let AC=null,musicPlaying=false,musicStarted=false,loopTO=null;
+const masterGain=()=>{const g=AC.createGain();g.gain.value=.65;g.connect(AC.destination);return g;};
+
+// Notas en D mayor (más alegre y brillante que C)
+const N={
+  D3:146.83,A3:220,D4:293.66,E4:329.63,Fs4:369.99,G4:392,A4:440,
+  B4:493.88,D5:587.33,E5:659.25,Fs5:739.99,A5:880
+};
+
+// Feliz Cumpleaños en D mayor
+const MELODY=[
+  [N.D4,.3],[N.D4,.2],[N.E4,.5],[N.D4,.5],[N.G4,.5],[N.Fs4,1.1],
+  [N.D4,.3],[N.D4,.2],[N.E4,.5],[N.D4,.5],[N.A4,.5],[N.G4,1.1],
+  [N.D4,.3],[N.D4,.2],[N.D5,.5],[N.B4,.5],[N.G4,.5],[N.Fs4,.5],[N.E4,1.1],
+  [N.A4,.3],[N.A4,.2],[N.B4,.5],[N.G4,.5],[N.A4,.5],[N.G4,1.5],
+  // riff de celebración brillante
+  [N.G4,.22],[N.A4,.22],[N.B4,.22],[N.A4,.22],
+  [N.G4,.22],[N.A4,.22],[N.B4,.45],[N.D5,.45],[N.E5,.45],[N.D5,.22],[N.B4,.22],[N.G4,.7],
+  [N.A4,.22],[N.B4,.22],[N.A4,.45],[N.Fs4,.45],[N.E4,.45],[N.D4,1.1],
+];
+
+const BASS=[
+  [N.D3,2],[N.D3,2],[N.G3||N.D3,2],[N.A3,2],
+  [N.D3,2],[N.D3,2],[N.G3||N.D3,2],[N.A3,2],
+];
+
+function osc(ac,freq,type,t,dur,vol,mg){
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.type=type;o.frequency.value=freq;
+  g.gain.setValueAtTime(0,t);
+  g.gain.linearRampToValueAtTime(vol,t+.02);
+  g.gain.setValueAtTime(vol,t+dur*.72);
+  g.gain.linearRampToValueAtTime(0,t+dur);
+  o.connect(g);g.connect(mg);o.start(t);o.stop(t+dur);
+}
+// acorde para darle más cuerpo
+function chord(ac,freq,t,dur,vol,mg){
+  osc(ac,freq,   'sine',    t,dur,vol,   mg);
+  osc(ac,freq*1.5,'triangle',t,dur,vol*.35,mg);
+}
+
+function kick(ac,t,mg){
+  const o=ac.createOscillator(),g=ac.createGain();
+  o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(0.01,t+.3);
+  g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);
+  o.connect(g);g.connect(mg);o.start(t);o.stop(t+.3);
+}
+function hihat(ac,t,vol,mg){
+  const buf=ac.createBuffer(1,ac.sampleRate*.04,ac.sampleRate);
+  const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const src=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();
+  f.type='highpass';f.frequency.value=9000;
+  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+.04);
+  src.buffer=buf;src.connect(f);f.connect(g);g.connect(mg);src.start(t);
+}
+
+function playMusic(){
+  if(!musicPlaying||!AC)return;
+  const mg=masterGain();
+  let t=AC.currentTime+.05,total=0;
+
+  MELODY.forEach(([freq,dur])=>{
+    chord(AC,freq,t,dur,.18,mg);
+    t+=dur;total+=dur;
+  });
+
+  // bajo suave
+  let bt=AC.currentTime+.05,bi=0;
+  while(bt<AC.currentTime+.05+total){
+    const [bf,bd]=BASS[bi%BASS.length];
+    osc(AC,bf,'sine',bt,bd*.9,.14,mg);
+    bt+=bd;bi++;
+  }
+
+  // beat suave tipo vals (~120bpm)
+  const beat=60/120;
+  let dt=AC.currentTime+.05;
+  const tb=Math.ceil(total/beat);
+  for(let i=0;i<tb;i++){
+    const b2=dt+i*beat;
+    if(i%3===0)kick(AC,b2,mg);
+    hihat(AC,b2,i%3===0?.14:.08,mg);
+  }
+
+  loopTO=setTimeout(playMusic,(total+.3)*1000);
+}
+
+function initAC(){if(AC)return;AC=new(window.AudioContext||window.webkitAudioContext)();}
+function startMusic(){
+  initAC();if(AC.state==='suspended')AC.resume();
+  musicPlaying=true;musicStarted=true;
+  document.getElementById('fab').textContent='⏸️';
+  document.querySelectorAll('.hbar').forEach(b=>b.classList.remove('off'));
+  document.body.classList.remove('music-off');
+  playMusic();
+}
+function pauseMusic(){
+  musicPlaying=false;clearTimeout(loopTO);
+  document.getElementById('fab').textContent='▶️';
+  document.querySelectorAll('.hbar').forEach(b=>b.classList.add('off'));
+  document.body.classList.add('music-off');
+}
+function toggleMusic(){if(musicPlaying)pauseMusic();else startMusic();}
+function tryStart(){if(musicStarted)return;startMusic();}
+['click','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,tryStart));
+setTimeout(()=>{try{initAC();if(AC.state!=='suspended')startMusic();}catch(e){}},300);
+
+/* ═══════════════════════════════════════════════
+   JUEGO — agarrá estrellas y corazones que caen
+   (caen desde arriba — el usuario los toca)
+═══════════════════════════════════════════════ */
+const GC=document.getElementById('game-canvas');
+const GX=GC.getContext('2d');
+function rzGame(){
+  const mw=Math.min(490,window.innerWidth-32);
+  GC.style.width=mw+'px';
+  GC.style.height=Math.round(mw*(280/490))+'px';
+}
+rzGame();addEventListener('resize',rzGame);
+
+function gcCoords(e){
+  const rect=GC.getBoundingClientRect();
+  const sx=490/rect.width,sy=280/rect.height;
+  const touch=(e.changedTouches&&e.changedTouches[0])||(e.touches&&e.touches[0]);
+  if(touch)return{x:(touch.clientX-rect.left)*sx,y:(touch.clientY-rect.top)*sy};
+  return{x:(e.clientX-rect.left)*sx,y:(e.clientY-rect.top)*sy};
+}
+
+// Objetos que caen: estrellas (buenas) y calaveras (malas — pierden vida)
+const GOOD=['⭐','🌟','💜','🌸','💛','💎','🦄'];
+const BAD =['💀','🕷️','👾'];
+let items=[],score=0,lives=3,gameActive=false,rafID=null,pops=[];
+let spawnTimer=0,diffTimer=0,spawnRate=85,maxItems=7;
+
+GC.addEventListener('touchstart',e=>{},{passive:true});
+GC.addEventListener('touchmove',e=>{e.preventDefault();},{passive:false});
+GC.addEventListener('touchend',e=>{
+  e.preventDefault();
+  const c=gcCoords(e);showRipple(c.x,c.y);tapAt(c);
+});
+GC.addEventListener('click',e=>{
+  const c=gcCoords(e);showRipple(c.x,c.y);tapAt(c);
+});
+
+function showRipple(cx,cy){
+  const rect=GC.getBoundingClientRect();
+  const scaleX=rect.width/490,scaleY=rect.height/280;
+  const el=document.createElement('div');
+  el.style.cssText=`position:fixed;pointer-events:none;z-index:100;
+    width:44px;height:44px;border-radius:50%;border:3px solid #FF6BB5;
+    left:${rect.left+cx*scaleX-22}px;top:${rect.top+cy*scaleY-22}px;
+    animation:rippleOut .4s ease-out forwards;`;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),420);
+}
+
+function tapAt({x,y}){
+  if(!gameActive)return;
+  for(let i=items.length-1;i>=0;i--){
+    const it=items[i];
+    const dx=x-it.x,dy=y-it.y;
+    if(dx*dx+dy*dy<(it.r+8)*(it.r+8)){
+      spawnPop(it.x,it.y,it.bad?'#ff4444':'#FF6BB5');
+      if(it.bad){
+        lives--;updateLives();
+        if(lives<=0){items.splice(i,1);endGame();return;}
+      } else {
+        score++;
+        document.getElementById('scoreLbl').textContent=`✨ Puntos: ${score}`;
+      }
+      items.splice(i,1);
+      return;
+    }
+  }
+}
+
+function spawnPop(x,y,col){
+  for(let i=0;i<10;i++){
+    const a=Math.random()*Math.PI*2,sp=2+Math.random()*5;
+    pops.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:3+Math.random()*4,col,life:1});
+  }
+}
+
+function spawnItem(){
+  const bad=Math.random()<.18; // 18% calavera
+  const r=20+Math.random()*16;
+  items.push({
+    x:r+Math.random()*(490-r*2),
+    y:-r-10,
+    vy:.55+Math.random()*1.1,
+    vx:(Math.random()-.5)*.4,
+    r,
+    emoji:bad?BAD[Math.floor(Math.random()*BAD.length)]:GOOD[Math.floor(Math.random()*GOOD.length)],
+    bad,
+    wobble:Math.random()*Math.PI*2,
+    wobbleSpeed:.03+Math.random()*.035,
+  });
+}
+
+function drawItem(it){
+  const wx=Math.sin(it.wobble)*3;
+  // glow
+  GX.save();
+  GX.shadowBlur=it.bad?0:18;
+  GX.shadowColor=it.bad?'transparent':'#FF6BB5';
+  GX.font=`${it.r*1.2}px serif`;
+  GX.textAlign='center';GX.textBaseline='middle';
+  GX.fillText(it.emoji,it.x+wx,it.y);
+  GX.restore();
+}
+
+function gameLoop(){
+  if(!gameActive){rafID=null;return;}
+  GX.clearRect(0,0,490,280);
+
+  diffTimer++;
+  if(diffTimer%600===0){
+    spawnRate=Math.max(30,spawnRate-8);
+    maxItems=Math.min(12,maxItems+1);
+  }
+  spawnTimer++;
+  if(spawnTimer>=spawnRate&&items.length<maxItems){spawnTimer=0;spawnItem();}
+
+  for(let i=items.length-1;i>=0;i--){
+    const it=items[i];
+    it.y+=it.vy;it.x+=it.vx;
+    it.wobble+=it.wobbleSpeed;
+    it.vx+=( Math.random()-.5)*.05;
+    it.vx=Math.max(-.9,Math.min(.9,it.vx));
+    if(it.x-it.r<0){it.x=it.r;it.vx=Math.abs(it.vx);}
+    if(it.x+it.r>490){it.x=490-it.r;it.vx=-Math.abs(it.vx);}
+    // se cayó abajo sin atrapar
+    if(it.y-it.r>290){
+      items.splice(i,1);
+      if(!it.bad){
+        // perdiste una buena
+        lives--;updateLives();
+        if(lives<=0){endGame();return;}
+      }
+      continue;
+    }
+    drawItem(it);
+  }
+
+  // partículas
+  for(let i=pops.length-1;i>=0;i--){
+    const p=pops[i];
+    p.x+=p.vx;p.y+=p.vy;p.vy+=.15;p.life-=.06;
+    if(p.life<=0){pops.splice(i,1);continue;}
+    GX.beginPath();GX.arc(p.x,p.y,p.r*p.life,0,Math.PI*2);
+    GX.fillStyle=p.col+'cc';GX.fill();
+  }
+
+  rafID=requestAnimationFrame(gameLoop);
+}
+
+function updateLives(){
+  const h=['🖤🖤🖤','💖🖤🖤','💖💖🖤','💖💖💖'];
+  document.getElementById('livesLbl').textContent=h[Math.max(0,Math.min(3,lives))];
+}
+
+function endGame(){
+  gameActive=false;cancelAnimationFrame(rafID);
+  GX.clearRect(0,0,490,280);
+  GX.fillStyle='rgba(26,8,40,.85)';GX.fillRect(0,0,490,280);
+  GX.font='bold 26px Fredoka One,cursive';GX.textAlign='center';GX.fillStyle='#FCD34D';
+  GX.fillText('¡Juego terminado!',245,115);
+  GX.font='20px Baloo 2,cursive';GX.fillStyle='#fff';
+  GX.fillText(`Puntos: ${score} ✨`,245,155);
+  const msg=document.getElementById('gameOverMsg'),btn=document.getElementById('restartBtn');
+  msg.style.display='block';btn.style.display='block';
+  msg.textContent=score>=20?'👑 ¡Sos la reina del castillo!':score>=10?'🌟 ¡Muy bien, hada mágica!':'💜 ¡Seguí intentando, princesa!';
+}
+
+function initGame(){
+  items=[];pops=[];score=0;lives=3;
+  spawnTimer=0;diffTimer=0;spawnRate=85;maxItems=7;
+  document.getElementById('scoreLbl').textContent='✨ Puntos: 0';
+  updateLives();
+  document.getElementById('gameOverMsg').style.display='none';
+  document.getElementById('restartBtn').style.display='none';
+  gameActive=true;
+  if(rafID)cancelAnimationFrame(rafID);
+  gameLoop();
+}
+try{initGame();}catch(err){console.warn('Game init:',err);}
+
+/* ═══ MAP & CALENDAR ═══ */
+const ADDR='Av. Los Rosales 567, Buenos Aires, Argentina';
+const ADDR_ENC=encodeURIComponent(ADDR);
+function openMapPicker(){document.getElementById('map-modal').style.display='flex';}
+function closeMapModal(){document.getElementById('map-modal').style.display='none';}
+function openMaps(){window.open(`maps://?q=${ADDR_ENC}`,'_blank');setTimeout(()=>window.open(`https://maps.apple.com/?q=${ADDR_ENC}`,'_blank'),300);closeMapModal();}
+function openGoogle(){window.open(`https://www.google.com/maps/search/?api=1&query=${ADDR_ENC}`,'_blank');closeMapModal();}
+function openWaze(){window.open(`https://waze.com/ul?q=${ADDR_ENC}&navigate=yes`,'_blank');closeMapModal();}
+document.getElementById('map-modal').addEventListener('click',function(e){if(e.target===this)closeMapModal();});
+
+function openCalendar(){
+  const ics=[
+    'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cumple Sofia//ES',
+    'BEGIN:VEVENT',
+    'DTSTART:20260620T160000','DTEND:20260620T200000',
+    'SUMMARY:🌸 ¡Cumple de Sofía!',
+    'DESCRIPTION:¡La fiesta mágica de Sofía! Dress code de princesa 👑✨',
+    'LOCATION:Salón El Castillo Encantado\\, Av. Los Rosales 567\\, Buenos Aires',
+    'STATUS:CONFIRMED',
+    'END:VEVENT','END:VCALENDAR'
+  ].join('\r\n');
+  const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download='cumple-sofia.ics';
+  document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},1000);
+}
+
+/* ═══ RSVP ═══ */
+function rsvp(yes){
+  const m=document.getElementById('rsvpMsg');m.style.display='block';
+  if(yes){m.textContent='🥳 ¡GENIAL! ¡Te esperamos, princesa! Va a ser una noche MÁGICA 👑🌟';mega();}
+  else    m.textContent='😢 ¡Qué lástima! ¡El castillo te va a extrañar! 💜';
+}
+
+/* ═══ FIREWORKS rosa y lila ═══ */
+const FXC=['#FF6BB5','#C084FC','#FCD34D','#F9A8D4','#67E8F9','#FF3D9A','#fff'];
+function fw(n=8){
+  for(let i=0;i<n;i++)setTimeout(()=>{
+    const b=document.createElement('div');b.className='burst';
+    b.style.left=(5+Math.random()*90)+'vw';
+    b.style.top=(5+Math.random()*75)+'vh';
+    b.style.background=FXC[Math.floor(Math.random()*FXC.length)];
+    document.body.appendChild(b);setTimeout(()=>b.remove(),700);
+  },i*90);
+}
+function mega(){for(let w=0;w<4;w++)setTimeout(()=>fw(12),w*450);}
+document.addEventListener('click',e=>{
+  if(e.target.closest('.rbtn')||e.target.closest('#fab')||e.target.closest('#game-canvas'))return;
+  const b=document.createElement('div');b.className='burst';
+  b.style.left=e.clientX-5+'px';b.style.top=e.clientY-5+'px';
+  b.style.background=FXC[Math.floor(Math.random()*FXC.length)];
+  document.body.appendChild(b);setTimeout(()=>b.remove(),700);
+});
+setTimeout(()=>mega(),1000);
+</script>
+
+</body>
+</html>
